@@ -1,0 +1,25 @@
+# Redirigir todas las solicitudes al punto de entrada en public/index.php
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /todocamisetas-api/
+    
+    # Si el archivo existe, servirlo directamente (para CSS, JS, etc)
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+    
+    # Para todas las demás rutas, redirigir a public/index.php
+    RewriteRule ^ public/index.php [QSA,L]
+</IfModule>
+
+# Deshabilitar el listado de directorios
+Options -Indexes
+
+# Asegurar que PHP maneje los archivos correctamente
+<IfModule mod_php7.c>
+    php_flag display_errors on
+</IfModule>
+
+# Para PHP 8
+<IfModule mod_php8.c>
+    php_flag display_errors on
+</IfModule>

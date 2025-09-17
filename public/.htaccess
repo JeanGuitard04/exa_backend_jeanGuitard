@@ -1,0 +1,25 @@
+# Configuración para la carpeta public
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /todocamisetas-api/public/
+    
+    # Si el archivo solicitado existe, úsalo directamente
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+    
+    # Todas las demás solicitudes van a index.php
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Deshabilitar el listado de directorios
+Options -Indexes
+
+# Asegurar que PHP maneje los archivos correctamente
+<IfModule mod_php7.c>
+    php_flag display_errors on
+</IfModule>
+
+# Para PHP 8
+<IfModule mod_php8.c>
+    php_flag display_errors on
+</IfModule>

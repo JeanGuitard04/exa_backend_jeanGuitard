@@ -1,0 +1,917 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "API TodoCamisetas",
+    "description": "API RESTful para el sistema de gestión de camisetas deportivas",
+    "version": "1.0.0",
+    "contact": {
+      "email": "contacto@todocamisetas.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "/todocamisetas-api",
+      "description": "Servidor local"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Camisetas",
+      "description": "Operaciones relacionadas con camisetas"
+    },
+    {
+      "name": "Clientes",
+      "description": "Operaciones relacionadas con clientes"
+    }
+  ],
+  "paths": {
+    "/api/v1/camisetas": {
+      "get": {
+        "tags": ["Camisetas"],
+        "summary": "Obtener todas las camisetas",
+        "description": "Retorna una lista de todas las camisetas disponibles",
+        "operationId": "getCamisetas",
+        "responses": {
+          "200": {
+            "description": "Operación exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Lista de camisetas obtenida con éxito"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Camiseta"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Camisetas"],
+        "summary": "Crear una nueva camiseta",
+        "description": "Crea una nueva camiseta y retorna los datos creados",
+        "operationId": "createCamiseta",
+        "requestBody": {
+          "description": "Datos de la nueva camiseta",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CamisetaInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Camiseta creada correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Camiseta creada con éxito"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Camiseta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error de validación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/camisetas/{id}": {
+      "get": {
+        "tags": ["Camisetas"],
+        "summary": "Obtener una camiseta por ID",
+        "description": "Retorna una camiseta específica según su ID",
+        "operationId": "getCamisetaById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID de la camiseta",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Camiseta obtenida con éxito"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Camiseta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Camiseta no encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Camisetas"],
+        "summary": "Actualizar una camiseta",
+        "description": "Actualiza una camiseta existente según su ID",
+        "operationId": "updateCamiseta",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID de la camiseta a actualizar",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Datos para actualizar la camiseta",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CamisetaInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Camiseta actualizada correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Camiseta actualizada con éxito"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Camiseta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Camiseta no encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Camisetas"],
+        "summary": "Eliminar una camiseta",
+        "description": "Elimina una camiseta existente según su ID",
+        "operationId": "deleteCamiseta",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID de la camiseta a eliminar",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Camiseta eliminada correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Camiseta eliminada con éxito"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Camiseta no encontrada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/camisetas/cliente/{cliente_id}": {
+      "get": {
+        "tags": ["Camisetas"],
+        "summary": "Obtener precios de camisetas para un cliente",
+        "description": "Calcula el precio final de las camisetas según el porcentaje de oferta del cliente",
+        "operationId": "getCamisetasPreciosByCliente",
+        "parameters": [
+          {
+            "name": "cliente_id",
+            "in": "path",
+            "description": "ID del cliente",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Precios calculados correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Precios calculados con éxito"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PrecioCalculado"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Cliente no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/clientes": {
+      "get": {
+        "tags": ["Clientes"],
+        "summary": "Obtener todos los clientes",
+        "description": "Retorna una lista de todos los clientes registrados",
+        "operationId": "getClientes",
+        "responses": {
+          "200": {
+            "description": "Operación exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Lista de clientes obtenida con éxito"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Cliente"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Clientes"],
+        "summary": "Crear un nuevo cliente",
+        "description": "Crea un nuevo cliente y retorna los datos creados",
+        "operationId": "createCliente",
+        "requestBody": {
+          "description": "Datos del nuevo cliente",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClienteInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Cliente creado correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Cliente creado con éxito"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Cliente"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error de validación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/clientes/{id}": {
+      "get": {
+        "tags": ["Clientes"],
+        "summary": "Obtener un cliente por ID",
+        "description": "Retorna un cliente específico según su ID",
+        "operationId": "getClienteById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID del cliente",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operación exitosa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Cliente obtenido con éxito"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Cliente"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Cliente no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": ["Clientes"],
+        "summary": "Actualizar un cliente",
+        "description": "Actualiza un cliente existente según su ID",
+        "operationId": "updateCliente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID del cliente a actualizar",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Datos para actualizar el cliente",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClienteInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Cliente actualizado correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Cliente actualizado con éxito"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Cliente"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Cliente no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["Clientes"],
+        "summary": "Eliminar un cliente",
+        "description": "Elimina un cliente existente según su ID",
+        "operationId": "deleteCliente",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID del cliente a eliminar",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Cliente eliminado correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "success"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Cliente eliminado con éxito"
+                    },
+                    "data": {
+                      "type": "null"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Cliente no encontrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Camiseta": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "titulo": {
+            "type": "string",
+            "example": "Camiseta FC Barcelona 2023"
+          },
+          "club": {
+            "type": "string",
+            "example": "FC Barcelona"
+          },
+          "pais": {
+            "type": "string",
+            "example": "España"
+          },
+          "tipo": {
+            "type": "string",
+            "example": "Primera equipación"
+          },
+          "color": {
+            "type": "string",
+            "example": "Azulgrana"
+          },
+          "precio": {
+            "type": "number",
+            "format": "float",
+            "example": 89.99
+          },
+          "tallas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": ["S", "M", "L", "XL"]
+          },
+          "detalle": {
+            "type": "string",
+            "example": "Camiseta oficial temporada 2023/2024"
+          },
+          "codigo_producto": {
+            "type": "string",
+            "example": "FCB-2023-001"
+          }
+        }
+      },
+      "CamisetaInput": {
+        "type": "object",
+        "required": [
+          "titulo",
+          "club",
+          "precio",
+          "codigo_producto"
+        ],
+        "properties": {
+          "titulo": {
+            "type": "string",
+            "example": "Camiseta FC Barcelona 2023"
+          },
+          "club": {
+            "type": "string",
+            "example": "FC Barcelona"
+          },
+          "pais": {
+            "type": "string",
+            "example": "España"
+          },
+          "tipo": {
+            "type": "string",
+            "example": "Primera equipación"
+          },
+          "color": {
+            "type": "string",
+            "example": "Azulgrana"
+          },
+          "precio": {
+            "type": "number",
+            "format": "float",
+            "example": 89.99
+          },
+          "tallas": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "example": ["S", "M", "L", "XL"]
+          },
+          "detalle": {
+            "type": "string",
+            "example": "Camiseta oficial temporada 2023/2024"
+          },
+          "codigo_producto": {
+            "type": "string",
+            "example": "FCB-2023-001"
+          }
+        }
+      },
+      "Cliente": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "nombre_comercial": {
+            "type": "string",
+            "example": "Deportes Alonso"
+          },
+          "rut": {
+            "type": "string",
+            "example": "76.123.456-7"
+          },
+          "direccion": {
+            "type": "string",
+            "example": "Av. Principal 123, Santiago"
+          },
+          "categoria": {
+            "type": "string",
+            "example": "Distribuidor"
+          },
+          "contacto": {
+            "type": "object",
+            "properties": {
+              "nombre": {
+                "type": "string",
+                "example": "Juan Alonso"
+              },
+              "email": {
+                "type": "string",
+                "example": "contacto@deportesalonso.cl"
+              },
+              "telefono": {
+                "type": "string",
+                "example": "+56912345678"
+              }
+            }
+          },
+          "porcentaje_oferta": {
+            "type": "number",
+            "format": "float",
+            "example": 15
+          }
+        }
+      },
+      "ClienteInput": {
+        "type": "object",
+        "required": [
+          "nombre_comercial",
+          "rut",
+          "direccion",
+          "categoria"
+        ],
+        "properties": {
+          "nombre_comercial": {
+            "type": "string",
+            "example": "Deportes Alonso"
+          },
+          "rut": {
+            "type": "string",
+            "example": "76.123.456-7"
+          },
+          "direccion": {
+            "type": "string",
+            "example": "Av. Principal 123, Santiago"
+          },
+          "categoria": {
+            "type": "string",
+            "example": "Distribuidor"
+          },
+          "contacto": {
+            "type": "object",
+            "properties": {
+              "nombre": {
+                "type": "string",
+                "example": "Juan Alonso"
+              },
+              "email": {
+                "type": "string",
+                "example": "contacto@deportesalonso.cl"
+              },
+              "telefono": {
+                "type": "string",
+                "example": "+56912345678"
+              }
+            }
+          },
+          "porcentaje_oferta": {
+            "type": "number",
+            "format": "float",
+            "example": 15
+          }
+        }
+      },
+      "PrecioCalculado": {
+        "type": "object",
+        "properties": {
+          "camiseta": {
+            "$ref": "#/components/schemas/Camiseta"
+          },
+          "cliente": {
+            "$ref": "#/components/schemas/Cliente"
+          },
+          "precio_original": {
+            "type": "number",
+            "format": "float",
+            "example": 89.99
+          },
+          "precio_final": {
+            "type": "number",
+            "format": "float",
+            "example": 76.49
+          },
+          "descuento": {
+            "type": "number",
+            "format": "float",
+            "example": 13.50
+          },
+          "porcentaje_descuento": {
+            "type": "number",
+            "format": "float",
+            "example": 15
+          },
+          "mensaje": {
+            "type": "string",
+            "example": "Se aplicó un descuento del 15% según categoría del cliente"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "error"
+          },
+          "message": {
+            "type": "string",
+            "example": "Recurso no encontrado"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ValidationError": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "error"
+          },
+          "message": {
+            "type": "string",
+            "example": "Error de validación"
+          },
+          "errors": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "example": {
+              "titulo": "El título es obligatorio",
+              "precio": "El precio debe ser un número positivo"
+            }
+          }
+        }
+      }
+    }
+  }
+}
